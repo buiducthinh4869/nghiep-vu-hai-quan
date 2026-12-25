@@ -177,6 +177,65 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @media (max-width:900px){.th-grid{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none}.toc summary{cursor:pointer;padding-bottom:4px}.toc summary::after{content:" ▾"}}
 @media (max-width:600px){.two{grid-template-columns:1fr}.sec{padding:16px}.sec-h{flex-wrap:wrap}.sec-h h3{font-size:17px;flex:1 1 60%}.learn{margin-left:48px}.flow{flex-direction:column;gap:22px}.flow>div{flex:none}.flow>div:not(.end)::after{content:"↓";right:50%;top:auto;bottom:-23px;transform:translateX(50%)}.seg{width:100%}.seg button{flex:1;padding:8px 6px;font-size:13px}.top-inner{flex-wrap:wrap}.tw table{min-width:460px}}
 @media print{.toc,.toolbar,nav.tabs,.theme-btn,.prac,.learn,.th-end{display:none}.th-grid{display:block}.sec{box-shadow:none;break-inside:avoid-page}}
+:root{--sky1:#cfe8ee;--sky2:#f6efe0;--sea:#3d8f9c;--sea2:#2f7885;--hill:#a9ccd0;--quay:#cfc8b8;--quay2:#b3ab99;--road:#6b7180;--hull:#17414b;--steel:#d9822b}
+[data-theme="dark"]{--sky1:#0c1626;--sky2:#1d3142;--sea:#1d5560;--sea2:#16434d;--hill:#1b3442;--quay:#3a4250;--quay2:#2b323e;--road:#1c222c;--hull:#0c2a33;--steel:#e0953f}
+.port{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow);margin:22px 0 8px}
+.port svg{display:block;width:100%;height:clamp(230px,29vw,340px)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;align-items:center;font-size:13.5px}
+.steps span{padding:5px 12px;border-radius:99px;background:var(--bg);color:var(--muted);border:1px solid var(--line);transition:background .3s,color .3s}
+.steps span.on{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:600}
+.steps .lane{margin-left:auto;min-width:112px;text-align:center;font-weight:600}
+.steps .lane.g{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}.steps .lane.y{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}.steps .lane.r{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.ctx{font:700 9px "Be Vietnam Pro",sans-serif;fill:#fff;text-anchor:middle}
+.cloud{animation:drift 70s linear infinite}.cloud.b{animation-duration:105s;animation-delay:-50s}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1300px)}}
+.wave{animation:wave 5s linear infinite}.wave.b{animation-duration:8s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-80px)}}
+.gull{animation:gull 26s linear infinite}@keyframes gull{0%{transform:translate(-60px,40px)}50%{transform:translate(620px,-6px)}100%{transform:translate(1280px,34px)}}
+.lift{animation:lift 15s ease-in-out infinite}
+@keyframes lift{0%,8%{transform:translateX(0)}42%,54%{transform:translateX(150px)}90%,100%{transform:translateX(0)}}
+.lift .load{animation:load 15s linear infinite}@keyframes load{0%,48%{opacity:1}49%,99%{opacity:0}100%{opacity:1}}
+.far{animation:drift 120s linear infinite;animation-delay:-60s}
+.stars{opacity:0}[data-theme="dark"] .stars{opacity:.8}
+[data-theme="dark"] .sun{fill:#e8edf5}
+/* khoang hàng theo tiến độ */
+.hold{display:flex;gap:20px;align-items:center;background:linear-gradient(var(--sky1),var(--sky2));border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);padding-left:22px}
+.hold .tx{flex:1 1 240px;padding:14px 0}.hold .tx b{font-size:17px;display:block}.hold .tx span{font-size:14px;color:var(--ink);opacity:.8}
+.hold svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%);flex:0 1 640px;min-width:0;width:100%;display:block}
+.slot{cursor:pointer}.slot rect.e{fill:var(--panel);fill-opacity:.35;stroke:var(--ink);stroke-opacity:.4;stroke-dasharray:4 3}
+.slot .c{opacity:0}.slot.on .c{opacity:1}.slot text{font:700 13px "Be Vietnam Pro",sans-serif;text-anchor:middle;fill:var(--ink)}.slot.on text{fill:#fff}
+.slot:hover rect.e{stroke-opacity:1}
+.motion .slot.drop .c,.motion .slot.drop text{animation:drop .9s cubic-bezier(.3,0,.4,1)}
+@keyframes drop{0%{transform:translateY(-120px)}72%{transform:none}84%{transform:translateY(-5px)}100%{transform:none}}
+.bob{animation:bob 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes bob{50%{transform:translateY(3px) rotate(.35deg)}}
+.hold .flag{opacity:0;transition:opacity .5s}.hold.full .flag{opacity:1}
+.smoke{opacity:0}.hold.full .smoke{animation:smoke 3s ease-out infinite}@keyframes smoke{0%{opacity:.6;transform:none}100%{opacity:0;transform:translate(-26px,-26px)}}
+/* thanh tiến độ có tàu */
+.bar.sea{overflow:visible;position:relative;margin-top:22px}
+.bar.sea>i{position:relative}
+.bar.sea::after{content:"";position:absolute;left:clamp(0px,calc(var(--p)*1% - 17px),calc(100% - 34px));bottom:5px;width:34px;height:20px;background:var(--ship) center/contain no-repeat}
+/* con dấu */
+.exp{position:relative}
+.stamp{position:absolute;right:12px;top:-42px;z-index:2;border:3px solid;border-radius:8px;padding:3px 12px;font-weight:800;letter-spacing:.06em;font-size:15px;background:var(--panel);pointer-events:none;opacity:0;animation:stamp 2s ease-out}
+.stamp.ok{color:var(--ok)}.stamp.bad{color:var(--bad)}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6) rotate(-16deg)}14%{opacity:1;transform:scale(.94) rotate(-8deg)}20%,78%{opacity:1;transform:scale(1) rotate(-8deg)}100%{opacity:0;transform:scale(1) rotate(-8deg)}}
+/* đường xe chạy khi thi */
+.track{position:relative;height:46px;margin:0 0 14px;border-bottom:4px solid var(--road)}
+.track::after{content:"";position:absolute;right:0;bottom:0;width:8px;height:34px;background:repeating-linear-gradient(var(--bad) 0 6px,var(--panel) 6px 12px)}
+.track i{position:absolute;bottom:-3px;width:74px;height:36px;left:calc((100% - 90px)*var(--p));background:var(--truck) center bottom/contain no-repeat}
+.motion .track i{transition:left .9s cubic-bezier(.4,0,.2,1)}
+/* hiện dần khi cuộn */
+.motion .sec.pre{opacity:0;transform:translateY(22px)}
+.motion .sec{transition:opacity .5s,transform .5s}
+.motion .sec.in .flow>div{animation:pop .45s backwards}
+.motion .sec.in .flow>div:nth-child(2){animation-delay:.18s}.motion .sec.in .flow>div:nth-child(3){animation-delay:.36s}.motion .sec.in .flow>div:nth-child(4){animation-delay:.54s}.motion .sec.in .flow>div:nth-child(5){animation-delay:.72s}.motion .sec.in .flow>div:nth-child(6){animation-delay:.9s}.motion .sec.in .flow>div:nth-child(7){animation-delay:1.08s}
+@keyframes pop{from{opacity:0;transform:translateX(-14px)}}
+.chap-card{transition:transform .2s,border-color .2s}.motion .chap-card:hover{transform:translateY(-4px)}.chap-card:hover{border-color:var(--accent)}
+html:not(.motion) *,html:not(.motion) *::before,html:not(.motion) *::after{animation:none!important;transition:none!important}
+html:not(.motion) .cloud{transform:translateX(160px)}html:not(.motion) .cloud.b{transform:translateX(820px)}html:not(.motion) .far{transform:translateX(900px)}html:not(.motion) .gull{transform:translate(260px,20px)}
+.top-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:760px){.hold{flex-direction:column;align-items:stretch;gap:0;padding:0}.hold .tx{padding:14px 18px 0;flex:none}.hold svg{flex:none;-webkit-mask-image:none;mask-image:none}.port svg{height:auto}.steps .lane{margin-left:0}.top-btns{justify-content:flex-start}}
+@media print{.port,.hold,.top-btns{display:none}.sec.pre{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -186,7 +245,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
       <h1>Ôn tập Nghiệp vụ Hải quan</h1>
       <p>5 chương lý thuyết · 150 câu Đúng/Sai có giải thích · 50 case study · theo phong cách đề của thầy Nguyễn Cương (FTU)</p>
     </div>
-    <button class="theme-btn" id="themeBtn">◐ Giao diện tối</button>
+    <div class="top-btns"><button class="theme-btn" id="motionBtn">❚❚ Tắt chuyển động</button><button class="theme-btn" id="themeBtn">◐ Giao diện tối</button></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
 </header>
@@ -1445,10 +1504,10 @@ function render(){renderTabs();document.getElementById("main").classList.remove(
 function renderHome(){
   const m=document.getElementById("main");
   let tot=0,done=0,right=0;CH.forEach(c=>{const s=chapStats(c);tot+=s.total;done+=s.done;right+=s.right});
-  let h=`<div class="hero"><h2>Chọn chương để ôn</h2><p>Học lý thuyết trước, luyện câu hỏi ngay trong từng phần, rồi thi thử. Đã làm ${done}/${tot} câu Đúng/Sai · đúng ${right} câu${done?` (${Math.round(right/done*100)}%)`:""}. Tiến độ được lưu trên trình duyệt này.</p></div><div class="grid">`;
+  let h=portHtml()+`<div class="hero"><h2>Chọn chương để ôn</h2><p>Học lý thuyết trước, luyện câu hỏi ngay trong từng phần, rồi thi thử. Đã làm ${done}/${tot} câu Đúng/Sai · đúng ${right} câu${done?` (${Math.round(right/done*100)}%)`:""}. Tiến độ được lưu trên trình duyệt này.</p></div><div class="grid">`;
   CH.forEach(c=>{const s=chapStats(c);const pct=Math.round(s.done/s.total*100);
     h+=`<div class="card chap-card"><h3>Chương ${c.num}. ${c.title}</h3><div class="meta">${c.intro}</div>
-    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="bar sea" style="--p:${pct}"><i style="width:${pct}%"></i></div>
     <div class="statline"><span>${s.done}/${s.total} câu Đ/S · lý thuyết ${learnedCount(c)}/${TH[c.id].secs.length} phần</span><span>${s.done?`đúng ${s.right}/${s.done}`:"chưa làm"}</span></div>
     <div class="row" style="margin-top:12px"><button class="btn primary" data-go="${c.id}" data-m="th">Học lý thuyết</button><button class="btn" data-go="${c.id}" data-m="tf">Đúng/Sai</button><button class="btn" data-go="${c.id}" data-m="case">Case study</button></div></div>`});
   h+=`</div>
@@ -1460,10 +1519,103 @@ function renderHome(){
   <li>Một số câu đánh dấu <i>lưu ý</i>: đáp án lưu hành trên mạng đang mâu thuẫn hoặc sai. Nên trình bày lập luận đầy đủ cả hai hướng.</li>
   </ul></div>
   <footer>Đáp án và lời giải là gợi ý ôn tập, tổng hợp từ slide của thầy, vở ghi và bộ đề cũ. Mức thuế suất trong bài tập là giả định. Hãy đối chiếu văn bản hiện hành (NĐ 167/2025, TT 121/2025, NĐ 169/2026, NĐ 449/2026…) khi trích dẫn.</footer>`;
-  m.innerHTML=h;
+  m.innerHTML=h;startPort();
   m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{state.view=b.dataset.go;state.mode[b.dataset.go]=b.dataset.m;store.set("mode",state.mode);store.set("view",state.view);render();window.scrollTo(0,0)});
 }
 
+
+// ---- Chuyển động: cảng biển, khoang hàng, con dấu ----
+const COL=["#c8553d","#2a7f9e","#d99a2b","#4b8b5a","#7a5c99"];
+const svgUrl=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`;
+const RS=document.documentElement.style;
+RS.setProperty("--ship",svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 40"><rect x="8" y="12" width="9" height="14" fill="#8fa3ab"/><rect x="20" y="16" width="11" height="10" fill="#c8553d"/><rect x="32" y="16" width="11" height="10" fill="#2a7f9e"/><rect x="44" y="16" width="11" height="10" fill="#d99a2b"/><rect x="26" y="6" width="11" height="10" fill="#4b8b5a"/><path d="M2 26h64l-7 13H8z" fill="#1f5a68"/></svg>'));
+RS.setProperty("--truck",svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 36"><rect x="1" y="4" width="48" height="22" rx="1" fill="#2a7f9e"/><path d="M9 6v18M17 6v18M25 6v18M33 6v18M41 6v18" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><rect y="26" width="66" height="3" fill="#555c69"/><path d="M52 10h12l8 9v10H52z" fill="#d9822b"/><path d="M61 13h3l5 6h-8z" fill="#dff1f5"/><g fill="#20242c"><circle cx="12" cy="31" r="5"/><circle cx="24" cy="31" r="5"/><circle cx="60" cy="31" r="5"/></g></svg>'));
+let motion=store.get("motion",!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches));
+function setMotion(v){motion=v;store.set("motion",v);document.documentElement.classList.toggle("motion",v);const b=document.getElementById("motionBtn");b.textContent=v?"❚❚ Tắt chuyển động":"▶ Bật chuyển động";b.setAttribute("aria-pressed",v);startPort()}
+
+function box(x,y,w,h,c,t){let r="";for(let i=6;i<w-2;i+=7)r+=`M${x+i} ${y+3}v${h-6}`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="${c}"/><path d="${r}" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>${t?`<rect x="${x+w/2-15}" y="${y+h/2-6}" width="30" height="12" rx="2" fill="${c}"/><text class="ctx" x="${x+w/2}" y="${y+h/2+3.5}">${t}</text>`:""}`}
+const HS=["8471","0901","6109","8703","4202"];
+function portHtml(){
+  const wave=(y,a)=>{let d=`M-80 ${y}`;for(let x=-80;x<1300;x+=40)d+=`q10 ${-a} 20 0t20 0`;return d+"V400H-80z"};
+  let base="";for(let r=0;r<2;r++)for(let i=0;i<5;i++)base+=box(70+i*50,-46+r*22,48,21,COL[(i*2+r*3+1)%5]);
+  let stack="";[[20,0],[72,1],[124,2],[46,3],[98,4]].forEach(([x,c],i)=>stack+=box(x,i<3?232:210,50,21,COL[c]));
+  let stars="";for(let i=0;i<26;i++)stars+=`<circle cx="${(i*i*71+i*131)%1180}" cy="${(i*i*37+i*17)%118+6}" r="${i%3?1:1.7}" fill="#fff"/>`;
+  const trucks=HS.map((_,k)=>`<g id="tr${k}"><rect x="-4" y="0" width="86" height="5" fill="#555c69"/><path d="M60 -30h15l11 14v21H60z" fill="var(--steel)"/><path d="M70 -26h4l8 11H70z" fill="#dff1f5"/><circle cx="86" cy="-1" r="2.5" fill="#ffe9a8"/>${[8,24,73].map(x=>`<g class="wh"><circle cx="${x}" cy="8" r="7.5" fill="#1b1f27"/><circle cx="${x}" cy="8" r="3" fill="#aab2bf"/></g>`).join("")}</g>`).join("");
+  return `<div class="port" id="port"><svg viewBox="${window.innerWidth<=760?"325 0 680 340":"0 0 1180 340"}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Minh họa cảng biển: tàu cập cảng, cẩu dỡ container xuống xe, xe qua cổng hải quan được phân luồng rồi rời cảng">
+  <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
+  <rect width="1180" height="340" fill="url(#gs)"/><g class="stars">${stars}</g><circle class="sun" cx="960" cy="58" r="26" fill="#f2c063"/>
+  <g fill="#fff" fill-opacity=".55"><g class="cloud"><path d="M0 52a16 16 0 0 1 22-18a24 24 0 0 1 44 2a15 15 0 0 1 14 16z"/></g><g class="cloud b"><path d="M0 92a13 13 0 0 1 18-14a20 20 0 0 1 36 2a12 12 0 0 1 11 12z"/></g></g>
+  <path d="M0 176l90-40 80 26 120-54 130 60 110-34 150 44 130-58 140 48 110-30 120 38v30H0z" fill="var(--hill)"/>
+  <g class="far"><path d="M0 172h64l-7 10H7z" fill="var(--hull)" opacity=".55"/><path d="M12 164h34v8H12z" fill="#c8553d" opacity=".55"/></g>
+  <g class="gull"><path d="M0 0q7-8 13 0q7-8 13 0M34 14q5-6 10 0q5-6 10 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-opacity=".55"/></g>
+  <g class="wave b"><path d="${wave(182,5)}" fill="var(--sea2)"/></g>
+  <g id="ship"><g transform="translate(0,176)">${base}<g id="deck">${HS.map((h,k)=>`<g id="ds${k}">${box(70+k*50,-68,48,21,COL[k],h)}</g>`).join("")}</g>
+  <path d="M18 -2v-74h36v74z" fill="#eef1f0"/><path d="M14 -76h44v8H14z" fill="var(--steel)"/><path d="M23 -61h26v8H23zM23 -46h26v5H23zM23 -34h26v5H23z" fill="#2c5666"/><path d="M28 -92h14v16H28z" fill="#c8553d"/>
+  <path d="M0 -2h352l-22 44H22Q4 24 0 -2z" fill="var(--hull)"/><path d="M12 26h328l-8 16H22q-6-7-10-16z" fill="#b23b2e"/><text x="190" y="17" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="3">NVHQ EXPRESS</text></g></g>
+  <g class="wave"><path d="${wave(204,6)}" fill="var(--sea)"/></g>
+  <path d="M0 224h1180v116H0z" fill="var(--quay)"/><path d="M0 224h1180v7H0z" fill="var(--quay2)"/>${[...Array(12)].map((_,i)=>`<path d="M${40+i*100} 224v-7h12v7z" fill="var(--quay2)"/>`).join("")}
+  <path d="M0 284h1180v36H0z" fill="var(--road)"/><path d="M0 302h1180" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="26 20"/>
+  <g transform="translate(0,4)">${stack}</g>
+  <g transform="translate(980,258)">${[0,1,2].map(i=>box(i*58,-26,54,23,COL[(i+3)%5])).join("")}${[0,1].map(i=>box(29+i*58,-50,54,23,COL[i+1])).join("")}</g>
+  <g transform="translate(178,258)"><g class="lift"><g class="load"><path d="M34 -4h26v-3H34z" fill="#a97c50"/><path d="M36 -25h11v17H36zM48 -21h11v13H48z" fill="#d8b384"/></g><path d="M0 -4v-15h9l4-13h10v28z" fill="#e2ab31"/><path d="M12 -20l3-9h5v9z" fill="#dff1f5"/><path d="M27 0v-38M27 -3h32" stroke="#444b57" stroke-width="3" fill="none"/><circle cx="6" cy="0" r="6" fill="#1b1f27"/><circle cx="21" cy="0" r="6" fill="#1b1f27"/></g></g>
+  <g stroke="var(--steel)" fill="none"><path d="M352 272V34M668 272V34" stroke-width="10"/><path d="M322 38h378" stroke-width="13"/><path d="M352 96l58-52M668 96l-58-52" stroke-width="5"/><path d="M340 272h24M656 272h24" stroke-width="8"/><path d="M352 32l158-24 158 24" stroke-width="3"/></g>
+  <g id="trol"><path d="M-17 42h34v10h-34z" fill="#3a414d"/><path id="rope" stroke="#3a414d" stroke-width="2"/><g id="spr"><path d="M-26 -6h52v6h-52z" fill="#3a414d"/>${HS.map((h,k)=>`<g id="hk${k}">${box(-24,0,48,21,COL[k],h)}</g>`).join("")}</g></g>
+  <g><path d="M836 284v-84h12v84z" fill="#5a6474"/><rect x="858" y="150" width="86" height="24" rx="4" fill="var(--accent)"/><text x="901" y="166" fill="var(--panel)" font-size="12" font-weight="700" text-anchor="middle">HẢI QUAN</text><path d="M895 174h12v20h-12z" fill="#5a6474"/></g>
+  ${trucks}<g id="tcs">${HS.map((h,k)=>`<g id="tc${k}">${box(0,-23,48,21,COL[k],h)}</g>`).join("")}</g>
+  <g><path d="M954 312V200h12v112z" fill="#5a6474"/><path d="M832 190h138v12H832z" fill="#5a6474"/><g id="beam"><path d="M0 202h4v100h-4z" fill="#6ff0ff" fill-opacity=".85"/><path d="M-14 202h14v100h-14z" fill="#6ff0ff" fill-opacity=".22"/></g>
+  <rect x="972" y="194" width="20" height="54" rx="5" fill="#20252e"/>${["g","y","r"].map((c,i)=>`<circle id="l${c}" cx="982" cy="${204+i*17}" r="6" fill="${["#3ddc84","#ffc83d","#ff5a4d"][i]}"/>`).join("")}</g>
+  </svg><div class="steps" aria-hidden="true"><span>Tàu cập cảng</span><span>Dỡ container</span><span>Soi chiếu, phân luồng</span><span>Thông quan, rời cảng</span><span class="lane">Chờ xe</span></div></div>`;
+}
+const LANES=["g","y","g","r","g"], LN={g:"Luồng xanh",y:"Luồng vàng",r:"Luồng đỏ"};
+const cl=v=>v<0?0:v>1?1:v, ez=v=>{v=cl(v);return v*v*(3-2*v)}, mix=(a,b,p)=>a+(b-a)*p, seg=(t,a,b)=>cl((t-a)/(b-a));
+function drawPort(t){ // chu kỳ 37 giây, mỗi container 5 giây
+  const $=id=>document.getElementById(id), T=37; t%=T; const X0=300,XS=481,XG=866;
+  const sx=t<5?mix(-430,X0,1-Math.pow(1-seg(t,0,5),3)):t<30.5?X0:mix(X0,1300,Math.pow(seg(t,30.5,36.5),2));
+  $("ship").setAttribute("transform",`translate(${sx},${Math.sin(t*1.3)*1.6})`);
+  let tx=394,ty=62,lane="",stage=t<5?0:1,scan=-1;
+  for(let k=0;k<5;k++){const b=5+5*k,s=t-b,cx=X0+94+k*50,nx=X0+94+Math.min(k+1,4)*50;
+    if(s>=0&&s<5||(k===0&&s<0)){const c=XS+24;
+      tx=s<1.6?cx:s<2.3?mix(cx,c,ez(seg(s,1.6,2.3))):s<3.8?c:mix(c,nx,ez(seg(s,3.8,5)));
+      ty=s<0?62:s<.7?mix(62,108,ez(s/.7)):s<1.6?mix(108,62,ez(seg(s,.7,1.6))):s<2.3?62:s<3.2?mix(62,268,ez(seg(s,2.3,3.2))):mix(268,62,ez(seg(s,3.2,3.9)));}
+    if(k===4&&s>=5)tx=X0+94+200;
+    $("ds"+k).style.display=s<.7?"":"none"; $("hk"+k).style.display=s>=.7&&s<3.2?"":"none";
+    const x=s<2.2?mix(-130,XS,1-Math.pow(1-seg(s,.2,2.2),2)):s<3.4?XS:s<5.2?mix(XS,XG,ez(seg(s,3.4,5.2))):s<6.7?XG:mix(XG,1330,Math.pow(seg(s,6.7,8.8),1.7));
+    const vis=s>.2&&s<8.8, tr=$("tr"+k), tc=$("tc"+k); tr.style.display=vis?"":"none"; tc.style.display=vis&&s>=3.2?"":"none";
+    tr.setAttribute("transform",`translate(${x},291)`); tc.setAttribute("transform",`translate(${x},291)`);
+    if(s>=5.2&&s<6.7){scan=seg(s,5.2,6.1);stage=2} if(s>=6.1&&s<8.3)lane=LANES[k]; if(s>=6.7&&s<8.3)stage=3;}
+  $("trol").setAttribute("transform",`translate(${tx},0)`);$("spr").setAttribute("transform",`translate(0,${ty})`);$("rope").setAttribute("d",`M-12 52V${ty-5}M12 52V${ty-5}`);
+  $("beam").style.display=scan>=0&&scan<1?"":"none";$("beam").setAttribute("transform",`translate(${mix(862,948,cl(scan))},0)`);
+  ["g","y","r"].forEach(c=>$("l"+c).setAttribute("opacity",lane===c?1:.2));
+  if(t>30.5&&stage<2)stage=3;
+  const S=document.querySelectorAll(".steps span");for(let i=0;i<4;i++)S[i].classList.toggle("on",i===stage);
+  const lt=lane?LN[lane]:"Chờ xe";if(S[4].textContent!==lt){S[4].textContent=lt;S[4].className="lane "+lane}
+}
+let raf=0,pt=0,plast=0,pvis=true,pobs=null;
+function startPort(){cancelAnimationFrame(raf);raf=0;const el=document.getElementById("port");if(!el)return;
+  if(!motion){drawPort(16.35);return}
+  if(!pobs&&"IntersectionObserver" in window)pobs=new IntersectionObserver(e=>{pvis=e[e.length-1].isIntersecting});
+  if(pobs){pobs.disconnect();pobs.observe(el)}
+  plast=0;const f=n=>{if(!document.getElementById("port"))return;if(pvis){pt+=plast?Math.min(.05,(n-plast)/1000):0;drawPort(pt)}plast=n;raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+
+function holdHtml(c){const L=TH[c.id].secs,n=L.length,top=Math.floor(n/2),bot=n-top;let s="";
+  L.forEach((x,i)=>{const up=i>=bot,X=138+(up?i-bot:i)*56+(up&&bot>top?28:0),Y=up?48:80;
+    s+=`<g class="slot" data-slot="${i}"><title>${i+1}. ${x.t.replace(/</g,"&lt;")}</title><rect class="e" x="${X}" y="${Y}" width="53" height="30" rx="2"/><g class="c">${box(X,Y,53,30,COL[i%5])}</g><text x="${X+26.5}" y="${Y+20}">${i+1}</text></g>`});
+  let w="M-80 142";for(let x=-80;x<760;x+=40)w+="q10 -6 20 0t20 0";
+  return `<div class="hold" id="hold"><div class="tx"><b></b><span></span></div><svg viewBox="0 0 640 172" role="img" aria-label="Con tàu chở các phần đã học của chương"><g class="bob">${s}
+  <circle class="smoke" cx="98" cy="22" r="9" fill="#9aa5ad"/><path d="M76 112V46h42v66z" fill="#eef1f0"/><path d="M71 38h52v10H71z" fill="var(--steel)"/><path d="M83 56h28v9H83zM83 74h28v6H83zM83 88h28v6H83z" fill="#2c5666"/><path d="M90 22h15v16H90z" fill="#c8553d"/>
+  <g class="flag"><path d="M588 112V52" stroke="var(--ink)" stroke-width="3"/><path d="M588 52h34l-9 10 9 10h-34z" fill="var(--ok)"/></g>
+  <path d="M48 111h574l-34 48H78Q54 140 48 111z" fill="var(--hull)"/><path d="M62 140h539l-13 19H78q-9-7-16-19z" fill="#b23b2e"/></g><g class="wave"><path d="${w}V180H-80z" fill="var(--sea)" fill-opacity=".9"/></g></svg></div>`}
+function paintHold(c,dropped){const h=document.getElementById("hold");if(!h)return;const n=TH[c.id].secs.length,d=learnedCount(c);
+  h.classList.toggle("full",d===n);h.querySelector(".tx b").textContent=`Đã xếp ${d}/${n} container`;
+  h.querySelector(".tx span").textContent=d===n?"Đủ hàng, tàu sẵn sàng rời cảng. Chuyển sang làm đề nhé!":"Mỗi phần học xong là một container lên tàu. Bấm vào ô trống để tới phần đó.";
+  h.querySelectorAll(".slot").forEach(g=>{const i=+g.dataset.slot;g.classList.toggle("on",!!state.learned[key(c.id,i)]);g.classList.toggle("drop",i===dropped)})}
+function stamp(k,ok){if(!motion)return;const e=document.querySelector("#q-"+k+" .exp");if(!e)return;const s=document.createElement("div");s.className="stamp "+(ok?"ok":"bad");s.setAttribute("aria-hidden","true");s.textContent=ok?"THÔNG QUAN":"LUỒNG ĐỎ";s.onanimationend=()=>s.remove();e.appendChild(s)}
+let revObs=null;
+function reveal(m){if(revObs)revObs.disconnect();if(!motion||!("IntersectionObserver" in window))return;
+  revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");e.target.classList.add("in");revObs.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
+  m.querySelectorAll(".sec").forEach(x=>{if(x.getBoundingClientRect().top>window.innerHeight)x.classList.add("pre");revObs.observe(x)})}
+let trackP=0;
 
 // ---- Lý thuyết ----
 function learnedCount(c){return TH[c.id].secs.filter((_,i)=>state.learned[key(c.id,i)]).length}
@@ -1472,7 +1624,7 @@ function pracLabel(c,i){const L=TH[c.id].secs[i].tf;const d=L.filter(j=>state.an
   return state.prac[key(c.id,i)]?"Ẩn câu hỏi":`Luyện ngay ${L.length} câu Đúng/Sai của phần này${d?` (đã làm ${d})`:""}`}
 function theoryHtml(c){
   const T=TH[c.id];
-  let h=`<div class="th-sum"><h3>Tóm tắt nhanh</h3><ul>${T.sum.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  let h=holdHtml(c)+`<div class="th-sum"><h3>Tóm tắt nhanh</h3><ul>${T.sum.map(x=>`<li>${x}</li>`).join("")}</ul></div>
   <div class="th-grid"><details class="toc" ${window.innerWidth>900?"open":""}><summary>Mục lục chương ${c.num}</summary><div class="bar"><i id="thBar"></i></div>${T.secs.map((x,i)=>`<a href="#s-${c.id}-${i}" data-toc="${i}"><i>${i+1}</i><span>${x.t}</span></a>`).join("")}</details><div>`;
   T.secs.forEach((x,i)=>{const k=key(c.id,i);
     h+=`<section class="sec" id="s-${k}"><div class="sec-h"><span class="no">${i+1}</span><h3>${x.t}</h3><button class="learn" data-learn="${i}"></button></div>
@@ -1482,7 +1634,7 @@ function theoryHtml(c){
   h+=`<div class="th-end"><button class="btn primary" data-to="tf">Làm ${c.tf.length} câu Đúng/Sai</button><button class="btn" data-to="case">Làm ${c.cases.length} case study</button>${nx?`<button class="btn" data-next="${nx.id}">Lý thuyết chương ${nx.num} →</button>`:""}</div></div></div>`;
   return h;
 }
-function paintLearn(c,m){const n=TH[c.id].secs.length,d=learnedCount(c);
+function paintLearn(c,m,dropped){paintHold(c,dropped);const n=TH[c.id].secs.length,d=learnedCount(c);
   document.getElementById("thScore").innerHTML=`Đã học <b>${d}</b>/${n} phần`;
   document.getElementById("thBar").style.width=(d/n*100)+"%";
   m.querySelectorAll("[data-learn]").forEach(b=>{const on=!!state.learned[key(c.id,b.dataset.learn)];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Đã học":"Đánh dấu đã học"});
@@ -1490,8 +1642,9 @@ function paintLearn(c,m){const n=TH[c.id].secs.length,d=learnedCount(c);
 }
 let tocObs=null;
 function bindTheory(c,m){
-  paintLearn(c,m);
-  m.querySelectorAll("[data-learn]").forEach(b=>b.onclick=()=>{const k=key(c.id,b.dataset.learn);if(state.learned[k])delete state.learned[k];else state.learned[k]=true;store.set("learned",state.learned);paintLearn(c,m)});
+  paintLearn(c,m);reveal(m);
+  m.querySelectorAll("[data-slot]").forEach(g=>g.onclick=()=>document.getElementById("s-"+key(c.id,g.dataset.slot)).scrollIntoView());
+  m.querySelectorAll("[data-learn]").forEach(b=>b.onclick=()=>{const k=key(c.id,b.dataset.learn);if(state.learned[k])delete state.learned[k];else state.learned[k]=true;store.set("learned",state.learned);paintLearn(c,m,state.learned[k]?+b.dataset.learn:-1)});
   m.querySelectorAll("[data-toc]").forEach(a=>a.onclick=e=>{e.preventDefault();if(window.innerWidth<=900)m.querySelector(".toc").open=false;document.getElementById("s-"+key(c.id,a.dataset.toc)).scrollIntoView()});
   m.querySelectorAll("[data-prac]").forEach(b=>b.onclick=()=>{const i=+b.dataset.prac,k=key(c.id,i),box=document.getElementById("p-"+k);
     state.prac[k]=!state.prac[k]; box.innerHTML=state.prac[k]?TH[c.id].secs[i].tf.map((j,p)=>tfCard(c,j,p+1)).join(""):""; b.textContent=pracLabel(c,i); bindCards(box)});
@@ -1583,6 +1736,7 @@ function bindCards(root){
     const el=document.getElementById("q-"+k);
     const tmp=document.createElement("div"); tmp.innerHTML=tfCard(c,+i,el.querySelector(".qn").textContent);
     el.replaceWith(tmp.firstElementChild); bindCards(document.getElementById("q-"+k).parentNode===null?root:document.getElementById("q-"+k));
+    stamp(k,v===c.tf[+i].a);
     const sc=document.querySelector(".score"); if(sc&&sc.id!=="thScore"){const s=chapStats(c);sc.innerHTML=`Đã làm <b>${s.done}</b>/${s.total} · Đúng <b>${s.right}</b>`}
   });
   root.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{delete state.answers[b.dataset.clear];store.set("answers",state.answers);const y=window.scrollY;render();window.scrollTo(0,y)});
@@ -1596,7 +1750,7 @@ function newExam(nTF,nCase,mins){
   const pool=[];CH.forEach(c=>c.tf.forEach((_,i)=>pool.push([c.id,i])));
   const cpool=[];CH.forEach(c=>c.cases.forEach((_,i)=>cpool.push([c.id,i])));
   const pick=(arr,n)=>shuffled(arr.length).slice(0,n).map(i=>arr[i]);
-  exam={tf:pick(pool,nTF),cases:pick(cpool,nCase),picks:{},submitted:false,end:Date.now()+mins*60000,mins};
+  exam={tf:pick(pool,nTF),cases:pick(cpool,nCase),picks:(trackP=0,{}),submitted:false,end:Date.now()+mins*60000,mins};
 }
 function renderExam(keepScroll){
   const m=document.getElementById("main");
@@ -1616,12 +1770,14 @@ function renderExam(keepScroll){
   let h=`<div class="hero"><h2>Thi thử</h2><p>${exam.tf.length} câu Đúng/Sai${exam.cases.length?` + ${exam.cases.length} case study`:""} · ${exam.mins} phút</p></div>
   <div class="toolbar"><div class="row"><span class="timer" id="timer"></span><span class="kbd">Đã chọn ${answered}/${exam.tf.length}</span></div>
   <div class="row">${exam.submitted?`<span class="exam-result">Kết quả phần Đ/S: <b>${correct}/${exam.tf.length}</b></span>`:`<button class="btn primary" id="bSubmit">Nộp bài</button>`}<button class="btn" id="bNew">Đề mới</button></div></div>`;
+  h+=`<div class="track" aria-hidden="true"><i style="--p:${trackP}"></i></div>`;
   if(exam.tf.length) h+=`<h3 style="margin:8px 0 10px">Phần I. Nhận định Đúng/Sai và giải thích</h3>`;
   exam.tf.forEach(([cid,i],p)=>{const c=CH.find(x=>x.id===cid);h+=tfCard(c,i,p+1,true)});
   if(exam.cases.length){h+=`<h3 style="margin:22px 0 10px">Phần II. Case study</h3>`;
     exam.cases.forEach(([cid,i],p)=>{const c=CH.find(x=>x.id===cid);h+=caseCard(c,c.cases[i],i,true).replace('<h4>',`<h4>Câu ${p+1}. `)})}
   m.innerHTML=h;
   bindCards(m);
+  const tk=m.querySelector(".track i");tk.getBoundingClientRect();trackP=exam.submitted?1:answered/(exam.tf.length+1);tk.style.setProperty("--p",trackP);
   const bs=document.getElementById("bSubmit"); if(bs) bs.onclick=()=>{exam.submitted=true;stopTimer();renderExam(true)};
   document.getElementById("bNew").onclick=()=>{exam=null;stopTimer();renderExam()};
   tick();
@@ -1635,6 +1791,8 @@ function tick(){const el=document.getElementById("timer");if(!el||!exam)return;
   el.textContent="⏱ "+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
   if(s===0){exam.submitted=true;stopTimer();renderExam(true)}}
 
+document.getElementById("motionBtn").onclick=()=>{setMotion(!motion);document.querySelectorAll(".sec.pre").forEach(x=>x.classList.remove("pre"))};
+setMotion(motion);
 render();
 })();
 </script>
